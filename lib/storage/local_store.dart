@@ -7,7 +7,7 @@ class LocalStore {
     final raw=(await SharedPreferences.getInstance()).getString(key); if(raw==null)return [];
     try{return (jsonDecode(raw) as List).map((e)=>parse(Map<String,dynamic>.from(e))).toList();}catch(_){return [];}
   }
-  Future<void> _write(String key,List<Map<String,dynamic>> values) async =>(await SharedPreferences.getInstance()).setString(key,jsonEncode(values));
+  Future<void> _write(String key,List<Map<String,dynamic>> values) async { await (await SharedPreferences.getInstance()).setString(key,jsonEncode(values)); }
   Future<List<FleetVehicle>> vehicles()=>_read(_v,FleetVehicle.fromJson);
   Future<List<TripRecord>> trips()=>_read(_t,TripRecord.fromJson);
   Future<List<Settlement>> settlements()=>_read(_s,Settlement.fromJson);
