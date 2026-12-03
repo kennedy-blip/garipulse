@@ -51,7 +51,14 @@ jobs:
       - run: flutter create --platforms=web,android --project-name garipulse .
       - run: flutter pub get
       - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk garipulse.apk
       - uses: actions/upload-artifact@v4
         with:
           name: garipulse-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: garipulse.apk
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: garipulse.apk
+          name: GariPulse ${{ github.ref_name }}
+          generate_release_notes: true
