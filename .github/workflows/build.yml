@@ -18,13 +18,15 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --platforms=web,android --project-name garipulse .
+      # flutter create adds a stale starter test that references MyApp/material_ui.
+      # Keep the repository's real fuel-engine tests and discard only that generated sample.
+      - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart format lib
       - run: flutter analyze
       - run: flutter test
   web:
     runs-on: ubuntu-latest
-    # Each job gets a clean checkout; generate the platform folders here too.
     needs: verify
     steps:
       - uses: actions/checkout@v4
