@@ -13,7 +13,7 @@ class TripRecord {
 class Settlement {
   Settlement({required this.id,required this.crew,required this.role,required this.target,required this.remitted,required this.date});
   final String id,crew,role,date; final double target,remitted;
-  double get balance=>(target-remitted).clamp(0,double.infinity);
+  double get balance=>(target-remitted).clamp(0.0,double.infinity).toDouble();
   String get status=>remitted>=target?'Settled':remitted>0?'Partial':'Pending';
   Map<String,dynamic> toJson()=>{'id':id,'crew':crew,'role':role,'target':target,'remitted':remitted,'date':date};
   factory Settlement.fromJson(Map<String,dynamic> j)=>Settlement(id:j['id'],crew:j['crew'],role:j['role'],target:(j['target'] as num).toDouble(),remitted:(j['remitted'] as num).toDouble(),date:j['date']);
