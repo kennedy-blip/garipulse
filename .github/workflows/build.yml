@@ -12,24 +12,24 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - run: flutter create --platforms=web,android --project-name garipulse .
-      # flutter create adds a stale starter test that references MyApp/material_ui.
-      # Keep the repository's real fuel-engine tests and discard only that generated sample.
+      # flutter create adds a stale starter test; retain the repository's real tests.
       - run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: dart format lib
-      - run: flutter analyze
+      # Flutter 3.50 reports deprecations/style hints as infos; keep warnings/errors fatal.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
   web:
     runs-on: ubuntu-latest
     needs: verify
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: verify
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
