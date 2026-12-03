@@ -24,6 +24,7 @@ jobs:
       - run: flutter test
   web:
     runs-on: ubuntu-latest
+    # Each job gets a clean checkout; generate the platform folders here too.
     needs: verify
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +32,7 @@ jobs:
         with:
           channel: stable
           cache: true
+      - run: flutter create --platforms=web,android --project-name garipulse .
       - run: flutter pub get
       - run: flutter build web --wasm --release
       - uses: actions/upload-artifact@v4
