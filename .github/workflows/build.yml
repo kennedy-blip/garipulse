@@ -51,6 +51,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --platforms=web,android --project-name garipulse .
+      - name: Enable Android network access for Home Beacon
+        run: sed -i '/<manifest/a\    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter build apk --release
       - run: cp build/app/outputs/flutter-apk/app-release.apk garipulse.apk
