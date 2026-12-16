@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/home_beacon_service.dart';
 
@@ -15,11 +16,16 @@ class _HomeBeaconScreenState extends State<HomeBeaconScreen> {
   final name = TextEditingController();
   final message = TextEditingController();
   String category = 'idea';
+  Timer? refreshTimer;
 
   @override
-  void initState() { super.initState(); _refresh(); }
+  void initState() {
+    super.initState();
+    _refresh();
+    refreshTimer = Timer.periodic(const Duration(minutes: 5), (_) { if (mounted) _refresh(); });
+  }
   @override
-  void dispose() { name.dispose(); message.dispose(); super.dispose(); }
+  void dispose() { refreshTimer?.cancel(); name.dispose(); message.dispose(); super.dispose(); }
 
   Future<void> _refresh() async {
     setState(() { loading = true; error = null; });
